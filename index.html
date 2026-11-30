@@ -1324,7 +1324,7 @@ const prev=new Map();document.querySelectorAll("#list .card[data-id]").forEach(c
 chips();render();
 if(prev.size)document.querySelectorAll("#list .card[data-id]").forEach(c=>{if(prev.get(c.dataset.id)===c.innerHTML)c.style.animation="none"})}const u=document.querySelector("#upd"),a=UPDATED.split("-");if(u)u.textContent="資訊更新於 "+(a[1]*1)+"/"+(a[2]*1)}catch(e){console.error(e)}}
 async function go(){
-try{const txt=localStorage.getItem("sheet-cache");if(txt){const rows=parse(txt);if(rows.length)apply(rows)}}catch(x){}
+try{const txt=localStorage.getItem("sheet-cache");if(txt){const rows=parse(txt);if(rows.length)apply(rows)}}catch(x){console.warn("[sheet] 本機快取讀取失敗",x)}
 boot();
 if(!(typeof SHEET_CSV_URL==="string"&&SHEET_CSV_URL))window.__sheetReady=1;
 if(typeof SHEET_CSV_URL==="string"&&SHEET_CSV_URL){
@@ -1335,7 +1335,7 @@ const r=await fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes("?")?"&":"?")+"t="+Dat
 if(!r.ok)throw 0;const txt=await r.text();const rows=parse(txt);if(!rows.length)throw 0;
 let old="";try{old=localStorage.getItem("sheet-cache")||""}catch(e){}
 try{localStorage.setItem("sheet-cache",txt)}catch(e){}
-ldDone();if(txt!==old){apply(rows);refresh()}}catch(e){}finally{ldDone();window.__sheetReady=1}}}
+ldDone();if(txt!==old){apply(rows);refresh()}}catch(e){console.warn("[sheet] 讀取試算表失敗，改用快取或內建資料",e)}finally{ldDone();window.__sheetReady=1}}}
 window.SheetLoader={parse,csv};
 go()})();
 </script>
@@ -1500,6 +1500,23 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 @keyframes ppslam{0%{transform:rotate(var(--r,-8deg)) scale(3);opacity:0}55%{transform:rotate(var(--r,-8deg)) scale(.88);opacity:1}75%{transform:rotate(var(--r,-8deg)) scale(1.06)}100%{transform:rotate(var(--r,-8deg)) scale(1)}}
 @keyframes ppshk{0%,100%{transform:none}20%{transform:translate(2px,3px)}40%{transform:translate(-2px,1px)}60%{transform:translate(1px,-1px)}}
 @keyframes ppink{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.7)}}
+/* 足跡護照美化：標籤不被印章蓋住、封面與卡片質感 */
+.ppc.on{padding-bottom:10px}
+.ppc.on .ppms{padding-right:82px;min-height:30px}
+.ppc.on b{padding-right:4px}
+.ppc{transition:box-shadow .18s,transform .18s,border-color .18s}
+.ppc.on:hover{box-shadow:0 8px 20px rgba(154,8,28,.22);transform:translateY(-2px)}
+.ppc.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#f54960,#d62038)}
+.ppcov{gap:14px}
+.ppcov h2{background:linear-gradient(180deg,#ffd9de,#f54960 70%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.ppcov svg{filter:drop-shadow(3px 3px 0 #6e0614) drop-shadow(0 0 14px rgba(255,200,120,.45))}
+.ppcov .big{letter-spacing:.06em;font-size:54px}
+.ppcov .big+.ppbar{height:14px}
+.ppcov .en{opacity:.9}
+.pphd{border-bottom:3px double #e999a3;background:linear-gradient(180deg,transparent,rgba(245,73,96,.05))}
+.ppbar i{transition:width .5s ease}
+@media(prefers-reduced-motion:reduce){.ppc,.ppc.on:hover{transition:none;transform:none}}
+@media(max-width:899px){.ppc.on .ppms{padding-right:70px}.ppcov .big{font-size:44px}}
 @media(prefers-reduced-motion:no-preference){.ppc.slam{animation:ppshk .3s .2s both}.ppc.slam .ppst{animation:ppslam .42s cubic-bezier(.3,.7,.4,1) both}.ppc.slam::before{content:"";position:absolute;right:6px;bottom:6px;width:74px;height:74px;border-radius:50%;border:3px solid var(--accent);opacity:0;animation:ppink .6s .18s ease-out both;pointer-events:none}}
 
 @media(prefers-reduced-motion:reduce){.ppbook.fl{animation:none}}
