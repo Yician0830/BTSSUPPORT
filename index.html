@@ -1581,14 +1581,21 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 .btn.ok{background:var(--pill);color:var(--dark);border-color:var(--dark);box-shadow:0 3px 0 var(--dark)}
 .heart[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--tag);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 *::-webkit-scrollbar-thumb:hover{background:var(--blue)}
-/* 足跡護照：已蓋章的卡片，印章移到右上角，成員標籤吃滿整排、不再被擠成一個一行；同一排卡片的高度一致 */
+/* 足跡護照：已蓋章的卡片，印章放右上角、標籤吃滿整排；電腦版一頁 5 排剛好塞進書頁，不出現上下捲軸 */
 .ppc.on .ppms{padding-right:0;min-height:0}
-.ppc.on .ppst{top:8px;bottom:auto;right:6px;width:62px;height:62px}
-.ppc.on .ppst b{font-size:12px}
-.ppc.on .ppn,.ppc.on b,.ppc.on small{margin-right:62px}
-.ppc.on b{padding-right:0}
-.ppc.slam::before{top:8px;bottom:auto;width:62px;height:62px}
+.ppc.on .ppst{top:6px;bottom:auto;right:6px;width:54px;height:54px}
+.ppc.on .ppst b{font-size:12px;margin:0;padding:0}
+.ppc.on .ppst i{font-size:7px}
+.ppc.on>.ppn,.ppc.on>b,.ppc.on>small{margin-right:56px}
+.ppc.on>b{padding-right:0}
+.ppc.slam::before{top:6px;bottom:auto;width:54px;height:54px}
 .ppms em{white-space:nowrap}
+@media(min-width:900px){
+.ppp{overflow:hidden}
+.ppp>.ppg{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr);gap:8px 12px}
+.ppp .ppc{min-height:0;padding:6px 9px;gap:2px}
+.ppp .ppc b{line-height:1.25}
+}
 </style>
 <script>
 (function(){
