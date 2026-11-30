@@ -1821,6 +1821,32 @@ hr,.dash{border-color:var(--line)!important}
 .hero{border:0!important}
 #nextBd,.nextbd,.a2hs,#a2hs{border-radius:0!important}
 .btn,.pill,.fav{border-radius:0!important}
+.tile .mkup{justify-self:start;margin-top:4px;padding:5px 12px;font-size:12px}
+
+/* ===== 足跡頁：去掉多層方框 ===== */
+.fpc,.fpc.done{border:1px solid var(--line)!important;box-shadow:none!important;background:var(--card)}
+.fpc .fpbk,.fpc.done .fpbk,.fpc .fpbk:not(:empty){border:0!important;border-top:1px solid var(--line)!important;background:none!important;padding:12px 0 0!important;margin-top:12px!important;box-shadow:none!important;outline:0!important}
+.fpc .tag,.fpc .tag[data-m],.fpc .pill,.fpc .pill.fpk,.fpc .fpm{border:0!important;box-shadow:none!important}
+.fpc .fph,.fpc .fph.open,.fpc .fph.rest,.fpc .fph.off{border:0!important;padding:1px 8px!important}
+.fpclosed,.fpclosed.pause{border:0!important;border-left:3px solid #b4182d!important}
+.fpc .fpcp{border:1px solid var(--line)!important;box-shadow:none!important}
+.fpc .act .btn{border-width:1px!important;box-shadow:none!important}
+.fpbar{border:1px solid var(--line)!important;box-shadow:none!important}
+.fpbr{height:6px!important;border:0!important;background:var(--line)!important}
+.fpbr::after{display:none!important}
+.fpbr i{background:var(--dark)!important;transition:width .3s!important}
+.fpbr.full i{background:var(--dark)!important}
+.fpct{border:1px solid var(--line)!important;box-shadow:none!important}
+.fpct.all{border-color:var(--dark)!important}
+.fpstamp{border-width:2px!important;outline:0!important;box-shadow:none!important}
+
+/* ===== 足跡資訊列：標籤／內容兩欄對齊 ===== */
+.fpc .box{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin-top:12px!important;display:block!important;border-top:1px solid var(--line)!important}
+.fpc .box>div,.fpc .box div.fpsr{display:grid!important;grid-template-columns:4.5em minmax(0,1fr)!important;column-gap:14px!important;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.fpc .box>div:last-child{border-bottom:0}
+.fpc .box>div>span:first-child{color:var(--sub);font-size:13px;font-weight:600;white-space:nowrap}
+.fpc .box>div>span:first-child::before{content:none!important;display:none!important}
+.fpc .box>div>span:last-child{font-weight:500;overflow-wrap:anywhere;text-align:left}
 </style>
 </body>
 </html>
