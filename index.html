@@ -10,15 +10,19 @@
 <meta property="og:title" content="BTS 應援地圖">
 <meta property="og:description" content="ARIRANG 巡演、生日與出道周年應援整理，打卡集章、歌曲應援法、背景音樂投票。">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://yician0830.github.io/BTSSUPPORT/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yician0830.github.io/BTSSUPPORT/og.png">
 <meta name="twitter:title" content="BTS 應援地圖">
 <meta name="twitter:description" content="ARIRANG 巡演、生日與出道周年應援整理，打卡集章、歌曲應援法、背景音樂投票。">
 <script>try{if(/(^|[?&])(section|city)=/.test(location.search))document.documentElement.classList.add("pre-inner");setTimeout(function(){document.documentElement.classList.remove("pre-inner")},6000)}catch(e){}</script>
 <meta name="theme-color" content="#e50c29" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191717" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="icon" type="image/png" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
 <script>try{(function(){var B="https://script.google.com/macros/s/AKfycbxM9u-6eAQUQdaMYmXym_c0ufR1P4v-eIXrpKflfqH34kHzN35Jj94iOmcVN95E1t9U/exec",u="";try{u=localStorage.getItem("kh-uid")||""}catch(e){}if(!/^[A-Za-z0-9_-]{8,64}$/.test(u)){var a=new Uint8Array(16);try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<16;i++)a[i]=Math.random()*256}u=[].map.call(a,function(x){return x.toString(36).padStart(2,"0")}).join("");try{localStorage.setItem("kh-uid",u)}catch(e){}}var f=B+"?uid="+encodeURIComponent(u);window.__vpre={u:f,p:fetch(f)};window.__vpre.p.catch(function(){})})()}catch(e){}</script>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -1847,6 +1851,22 @@ hr,.dash{border-color:var(--line)!important}
 .fpc .box>div>span:first-child{color:var(--sub);font-size:13px;font-weight:600;white-space:nowrap}
 .fpc .box>div>span:first-child::before{content:none!important;display:none!important}
 .fpc .box>div>span:last-child{font-weight:500;overflow-wrap:anywhere;text-align:left}
+
+/* 已造訪印章縮小 */
+#fpl .fpstamp{width:60px!important;height:60px!important;top:10px!important;right:10px!important;border-width:2px!important}
+#fpl .fpstamp::before{inset:2px!important}
+#fpl .fpstamp span{font-size:10px!important}
+#fpl .fpstamp b{font-size:12px!important;letter-spacing:.04em!important;line-height:1.1!important}
+#fpl .fpstamp .fpsd{width:40px!important;font-size:9px!important;margin-top:1px!important;padding-top:1px!important;border-top-width:1px!important}
+
+/* 回顧牆「看更多」 */
+#wall .wmore{display:block;margin:16px auto 0;min-width:200px}
+/* 去除足跡頁剩餘像素圖示 */
+.fpct .fl,.fpi,.fpc .pill.fpk i,.fpc .pill.fpk::before,.fpav,#fpm .chip .fpav{display:none!important}
+.fpct{padding:22px 12px!important}
+.fpct b{font-size:18px}
+#fpm .chip:has(.fpav){padding-left:18px!important}
+.fpc .fpcy::before{content:none!important}
 </style>
 </body>
 </html>
