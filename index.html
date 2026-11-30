@@ -1581,6 +1581,14 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 .btn.ok{background:var(--pill);color:var(--dark);border-color:var(--dark);box-shadow:0 3px 0 var(--dark)}
 .heart[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--tag);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 *::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+/* 足跡護照：已蓋章的卡片，印章移到右上角，成員標籤吃滿整排、不再被擠成一個一行；同一排卡片的高度一致 */
+.ppc.on .ppms{padding-right:0;min-height:0}
+.ppc.on .ppst{top:8px;bottom:auto;right:6px;width:62px;height:62px}
+.ppc.on .ppst b{font-size:12px}
+.ppc.on .ppn,.ppc.on b,.ppc.on small{margin-right:62px}
+.ppc.on b{padding-right:0}
+.ppc.slam::before{top:8px;bottom:auto;width:62px;height:62px}
+.ppms em{white-space:nowrap}
 </style>
 <script>
 (function(){
