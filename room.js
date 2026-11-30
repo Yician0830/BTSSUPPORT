@@ -651,7 +651,7 @@
      ROOM2_PUBLIC=false＝一般使用者看到的第 2 間還是上鎖畫面；要正式開放就改成 true（開放後仍要先完成第 1 間才進得去），並把 sw.js 的 VER 換一個值。
      自己預覽：用 ?preview=room2 開一次，這台裝置就能直接進練習室（存在 localStorage: room2-preview，也會一併解鎖小窩入口）；
      ?preview=room2all 只在這次開啟把練習室 13 件物品全部當成已解鎖（含七人隊形），不存任何東西；?preview=off 會把兩個預覽都關掉 */
-  var ROOM2_PUBLIC = false;
+  var ROOM2_PUBLIC = true;
   var P2ALL = PVL.indexOf("room2all") >= 0;
   /* ?preview=room1all：只在這次開啟把第 1 間（彩蛋小窩）16 件物品全部當成已獲得，不存任何東西（跟 room2all 一樣的做法） */
   var P1ALL = PVL.indexOf("room1all") >= 0;
@@ -662,7 +662,7 @@
      ROOM3_PUBLIC=false＝一般使用者還看不到第 3 間（要正式開放就改成 true，開放後仍要先完成第 2 間，並把 sw.js 的 VER 換一個值）。
      自己預覽：用 ?preview=room3 開一次，這台裝置就能直接進街區（存在 localStorage: room3-preview，也會一併解鎖小窩入口）；
      ?preview=room3all 只在這次開啟把街區 10 件物品全部當成已解鎖，不存任何東西；?preview=off 會把所有預覽都關掉 */
-  var ROOM3_PUBLIC = false;
+  var ROOM3_PUBLIC = true;
   var P3ALL = PVL.indexOf("room3all") >= 0;
   var ROOM3_PV = P3ALL || PV === "room3" || (function () {
     try { return localStorage.getItem("room3-preview") === "1"; } catch (e) { return false; }
