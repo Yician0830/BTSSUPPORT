@@ -653,7 +653,7 @@
      ?preview=room2all 只在這次開啟把練習室 13 件物品全部當成已解鎖（含七人隊形），不存任何東西；?preview=off 會把兩個預覽都關掉 */
   var ROOM2_PUBLIC = false;
   var P2ALL = PVL.indexOf("room2all") >= 0;
-  /* ?preview=room1all：只在這次開啟把第 1 間（彩蛋小窩）18 件物品全部當成已獲得，不存任何東西（跟 room2all 一樣的做法） */
+  /* ?preview=room1all：只在這次開啟把第 1 間（彩蛋小窩）16 件物品全部當成已獲得，不存任何東西（跟 room2all 一樣的做法） */
   var P1ALL = PVL.indexOf("room1all") >= 0;
   var ROOM2_PV = P2ALL || PV === "room2" || (function () {
     try { return localStorage.getItem("room2-preview") === "1"; } catch (e) { return false; }
@@ -1317,7 +1317,6 @@
       art: R(0, 0, 18, 18, "#b07a45") + R(1, 1, 16, 16, "#c99a6b") + R(9, 1, 1, 16, "#8b5a2b") + R(7, 8, 1, 3, "#ffd23f") + R(11, 8, 1, 3, "#ffd23f") },
     { k: "tube", b: "f-s7", fb: "連抽七天", n: "籤筒", x: 44, y: 40, w: 10, h: 8, an: "shake", say: "籤筒晃一晃，今天的運氣就靠你自己抽啦。",
       art: R(2, 0, 1, 3, "#ffd23f") + R(4, 0, 1, 3, "#fff") + R(6, 0, 1, 3, "#7b4fd6") + R(1, 3, 8, 5, "#e0457b") + R(2, 4, 1, 3, "#ff8fb3") },
-    { k: "decal", b: "h-egg", fb: "七人大遊行", hid: 1, n: "七人壁貼", x: 106, y: 10, w: 46, h: 7, an: "bounce", say: "七個小人排排站，看著你。", art: artDecal() },
     { k: "tickets", b: "h-w3", fb: "三日全勤", hid: 1, x: 108, y: 24, w: 22, h: 12, an: "sway",
       /* 新年期間（2/4–2/10）：票根串換成春聯；解鎖條件、收藏清單的位置都不變，只換名稱、圖和台詞 */
       get n() { return seasonKind() === "ny" ? "春聯" : "票根串"; },
@@ -1325,9 +1324,6 @@
       get art() { return seasonKind() === "ny" ? artCouplet() : artTickets(); } },
     { k: "moon", b: "h-nt", fb: "夜貓應援", hid: 1, n: "月亮貼紙", x: 136, y: 22, w: 12, h: 11, an: "bounce", say: "夜深了，小窩陪你一起熬夜。", art: artMoon() },
     { k: "lamp", b: "f-s3", fb: "連抽三天", n: "檯燈", x: 106, y: 36, w: 12, h: 16, an: "", say: "lamp", get art() { return artLamp(); } },
-    { k: "photo", b: "h-egg2", fb: "合照時間", hid: 1, n: "合照相框", x: 122, y: 42, w: 12, h: 10, an: "bounce",
-      get say() { return isAnniv() ? "6/13 的合照，七個人都戴上了派對帽。" : "七個人，一張合照。"; },
-      get art() { return isAnniv() ? artPhoto613() : artPhoto(); } },
     { k: "cake", b: "h-613", fb: "出道紀念日", hid: 1, n: "小蛋糕", x: 138, y: 43, w: 9, h: 9, an: "bounce", say: "6/13 的蛋糕，出道紀念日快樂！",
       art: R(3, 0, 1, 2, "#ffd23f") + R(1, 2, 7, 2, "#fff") + R(0, 4, 9, 4, "#ff8fb3") + R(0, 6, 9, 1, "#e0457b") + R(0, 8, 9, 1, "#9aa3c7") },
     { k: "ball", b: "r-1", fb: "初次預測", n: "水晶球", x: 148, y: 42, w: 10, h: 10, an: "glow", say: "水晶球裡好像看到了……下一場的歌單？",
@@ -2162,6 +2158,8 @@
   function open() {
     if (document.getElementById("rmo")) return;
     opener = document.activeElement;
+    /* 累計進入小窩的次數（給徽章「小窩常客」用） */
+    try { localStorage.setItem("room-visits", String((+localStorage.getItem("room-visits") || 0) + 1)); } catch (e) {}
     vdChoc = 6; vdMailUp = false; vdLetterN = 0; nyCalFlip = false; nyParty = false; xmasLit = false; hwLit = false;
     var bs = getBs(), L = bs.L, st = bs.st;
     /* ?preview=room2all：只在這次開啟，把練習室的物品全部當成已獲得（複製一份，不動 badgeSync 的資料） */
