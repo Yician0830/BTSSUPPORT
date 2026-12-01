@@ -1729,6 +1729,13 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
   box-shadow:none}
 @media(prefers-reduced-motion:reduce){.fltL .wxcd::before{animation:none}}
 @media(max-width:720px){.fltL .wxcd{align-self:flex-start}}
+/* 活動數／導覽／清除篩選 收成同一條工具列 */
+.stat:has(#n){justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:0 10px;padding:8px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat:has(#n) #n{font-weight:700;color:var(--ink,inherit)}
+.stat:has(#n) button{font-size:13px;padding:2px 0 2px 10px;border-left:1px solid var(--line)}
+.stat:has(#n) #tourBtn{margin:0!important;text-decoration:none}
+.stat:has(#n) button:hover{text-decoration:underline}
+
 /* ===== 配色整理 A：藍為主，粉紅只給提醒/清除/收藏，紫只給倒數，金只給徽章 ===== */
 .tag,.pill.cd{background:var(--pill);color:var(--dark)}
 .slot.on{border-color:var(--dark);background:var(--pill)}
