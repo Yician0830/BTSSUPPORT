@@ -1261,6 +1261,70 @@ let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if
 </script>
 <script src="data.js"></script>
 <script>
+/* ===== 城市設定可以放在試算表的「城市」分頁（網址設在 data.js 的 CITIES_CSV_URL，留空就只用 data.js 內建的）=====
+   規則：代號相同就「只覆蓋有填的欄位」，代號沒出現過就新增一座城市；試算表不會刪掉內建城市，所以表壞掉或讀不到也不會讓網站空白。
+   必須在 app 程式和活動試算表解析之前執行，所以先同步套用上次存的快取，再背景抓最新的；內容有變就重新整理一次。 */
+(function(){
+  try{
+    if(typeof CITIES==="undefined"||typeof CITIES_CSV_URL!=="string"||!CITIES_CSV_URL)return;
+    const base=JSON.parse(JSON.stringify(CITIES));
+    const H={"代號":"k","別名":"al","年":"y","名稱":"name","英文名":"en","韓文名":"ko","日文名":"ja","時區":"tz","日期":"days","開演日":"show","區域":"areas","緯度":"lat","經度":"lng","半徑":"r","場次":"s1","場館":"s2","暗號":"codes"};
+    const csv=t=>{const r=[];let row=[],f="",q=false;t=t.replace(/^﻿/,"");for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x.trim()!==""))r.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()!==""))r.push(row);return r};
+    const list=(v,re)=>String(v||"").split(re||/[,，、;；\n]+/).map(x=>x.trim()).filter(Boolean);
+    const MD=/^\d{1,2}\/\d{1,2}$/;
+    function build(txt){
+      const rows=csv(txt);if(rows.length<2)return null;
+      const hd=rows[0].map(x=>H[x.trim()]||"");if(hd.indexOf("k")<0)return null;
+      const out=JSON.parse(JSON.stringify(base)),tr=[];
+      rows.slice(1).forEach(r=>{
+        const o={};hd.forEach((h,i)=>{if(h)o[h]=String(r[i]==null?"":r[i]).trim()});
+        const k=(o.k||"").toLowerCase();if(!/^[a-z][a-z0-9_-]{0,11}$/.test(k))return;
+        const isNew=!out[k],C=out[k]||{codes:{},venue:null};
+        if(o.y&&isFinite(+o.y))C.y=+o.y;
+        if(o.name)C.name=o.name;
+        if(o.en)C.en=o.en;
+        if(o.tz!==""&&o.tz!==void 0&&isFinite(+o.tz))C.tz=+o.tz;
+        const days=list(o.days).filter(x=>MD.test(x)),show=list(o.show).filter(x=>MD.test(x));
+        if(days.length){C.days=days;if(!show.length)C.showDays=days.slice()}
+        if(show.length)C.showDays=show;
+        if(o.areas)C.areas=list(o.areas);
+        if(o.lat!==""&&o.lng!==""&&isFinite(+o.lat)&&isFinite(+o.lng))C.venue={lat:+o.lat,lng:+o.lng,r:isFinite(+o.r)&&+o.r>0?+o.r:(C.venue&&C.venue.r)||800};
+        else if(o.r!==""&&isFinite(+o.r)&&+o.r>0&&C.venue)C.venue.r=+o.r;
+        const al=list(o.al,/[,，、;；\s]+/);if(al.length||isNew)C.al=Array.from(new Set([k].concat(C.al||[],al)));
+        if(o.codes){C.codes=C.codes||{};list(o.codes,/[;；\n]+/).forEach(p=>{const i=p.indexOf("=");if(i>0){const d=p.slice(0,i).trim(),h=p.slice(i+1).trim();if(MD.test(d)&&h)C.codes[d]=h}})}
+        if(o.s1||o.s2){const s=C.show||[];C.show=[o.s1||s[0]||"",o.s2||s[1]||""]}
+        if(isNew&&!(C.name&&C.days&&C.days.length&&C.y))return;
+        if(isNew){C.en=C.en||C.name;C.showDays=C.showDays||C.days.slice();C.show=C.show||["",""];out[k]=C}
+        if(C.name&&(o.en||o.ko||o.ja))tr.push([C.name,o.en||C.en,o.ko||"",o.ja||""]);
+      });
+      return{c:out,tr:tr};
+    }
+    function apply(res){
+      Object.keys(res.c).forEach(k=>{CITIES[k]=res.c[k]});
+      try{if(typeof I18N!=="undefined")res.tr.forEach(a=>I18N.add(a[0],a[1],a[2],a[3]))}catch(e){}
+    }
+    const KEY="cities-cache";let cache="";
+    try{cache=localStorage.getItem(KEY)||""}catch(e){}
+    if(cache){try{const r=build(cache);if(r)apply(r)}catch(e){console.warn("[cities] 快取套用失敗",e)}}
+    const sig0=JSON.stringify(CITIES);
+    const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return String(h)};
+    addEventListener("load",async()=>{
+      try{
+        const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
+        const r=await fetch(CITIES_CSV_URL+(CITIES_CSV_URL.includes("?")?"&":"?")+"t="+Date.now(),{signal:ac.signal});clearTimeout(tm);
+        if(!r.ok)throw 0;const txt=await r.text(),res=build(txt);if(!res)throw 0;
+        try{localStorage.setItem(KEY,txt)}catch(e){}
+        const probe=JSON.parse(JSON.stringify(base));Object.keys(res.c).forEach(k=>{probe[k]=res.c[k]});
+        if(JSON.stringify(probe)!==sig0){
+          const h=hash(txt);let seen="";try{seen=sessionStorage.getItem("cities-rl")||""}catch(e){}
+          if(seen!==h){try{sessionStorage.setItem("cities-rl",h)}catch(e){}location.reload()}
+        }
+      }catch(e){console.warn("[cities] 讀取失敗，沿用上次的設定")}
+    });
+  }catch(e){console.warn("[cities]",e)}
+})();
+</script>
+<script>
 /* data.js 讀不到或有語法錯誤時的保護：不讓整頁空白，改用上次存下來的資料並顯示提示 */
 (function(){
 if(typeof DATA==="undefined"){window.DATA=[];window.__dataFail=true}
