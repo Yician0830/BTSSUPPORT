@@ -969,5 +969,30 @@ ap(/^(.+)・(\d+) 個足跡・我去過 (\d+)\/(\d+)$/,(i,c,n,v,t)=>Ei(i,ctn(c,1
 A("彩蛋小窩","Easter Egg Room","에그 룸","たまごのお部屋");A("解鎖徽章和彩蛋，布置你自己的 ARMY 小窩","Unlock badges and eggs, and decorate your own ARMY room","배지와 에그를 해제하고 나만의 아미 방을 꾸며 보세요","バッジとたまごを解除して、あなたのARMYルームを飾ろう");
 A("ⓘ 資訊由粉絲整理，來自各應援主辦；出發前請再確認主辦原貼文。","ⓘ Compiled by fans from each organizer's posts. Please double-check the original post before you go.","ⓘ 팬이 각 주최측 게시물을 바탕으로 정리한 정보예요. 출발 전 원본 게시물을 꼭 다시 확인하세요.","ⓘ ファンが各主催者の投稿をもとにまとめた情報です。出発前に元の投稿をご確認ください。");
 }
+/* 補翻：新增徽章（老朋友、補票達人、跨年倒數、BTS Day 全勤、小窩、足跡系列） */
+[["老朋友","Old Friend","오랜 친구","古なじみ"],
+["連續 30 天打開網站（從這個功能上線後開始計算）","Open the site 30 days in a row (counted from when this feature launched)","30일 연속으로 사이트 열기 (이 기능이 시작된 날부터 집계)","30日連続でサイトを開く（この機能の開始日から集計）"],
+["常駐居民","Resident","단골 주민","常駐住民"],
+["連續 100 天打開網站（從這個功能上線後開始計算）","Open the site 100 days in a row (counted from when this feature launched)","100일 연속으로 사이트 열기 (이 기능이 시작된 날부터 집계)","100日連続でサイトを開く（この機能の開始日から集計）"],
+["補票達人","Catch-Up Pro","소급 체크인 달인","あとからチェックインの達人"],
+["用「補打卡」補上 5 個已結束應援的印章","Add 5 stamps for ended projects with \"Add check-in\"","'체크인 추가'로 종료된 응원 도장 5개 채우기","「あとからチェックイン」で終了した応援のスタンプを5個押す"],
+["跨年倒數","New Year Countdown","새해 카운트다운","年越しカウントダウン"],
+["12/31 或 1/1 打開網站，一起迎接新年","Open the site on Dec 31 or Jan 1 to welcome the new year","12월 31일 또는 1월 1일에 사이트를 열어 새해를 함께 맞이하기","12/31か1/1にサイトを開いて、一緒に新年を迎える"],
+["BTS Day 全勤","BTS Day Perfect Attendance","BTS Day 개근","BTS Day 皆勤"],
+["連續 3 年的 6/13 都打開網站（從這個功能上線後開始計算）","Open the site on June 13 for 3 years in a row (counted from when this feature launched)","3년 연속 6월 13일에 사이트 열기 (이 기능이 시작된 날부터 집계)","3年連続で6/13にサイトを開く（この機能の開始日から集計）"],
+["小窩布置完成","Room Fully Decorated","방 꾸미기 완료","ルーム完成"],
+["小窩（第 1 間）的物品全部解鎖","Unlock every item in the first room","첫 번째 방의 모든 아이템 해제","最初のルームのアイテムをすべて解除"],
+["小窩常客","Room Regular","방 단골","ルームの常連"],
+["累計進入小窩 20 次（從這個功能上線後開始計算）","Enter the room 20 times in total (counted from when this feature launched)","방에 누적 20회 입장 (이 기능이 시작된 날부터 집계)","ルームに通算20回入る（この機能の開始日から集計）"],
+["初次足跡","First Footprint","첫 발자취","はじめての足跡"],
+["去過 1 個藝人同款足跡","Visit 1 place the members have been","멤버가 다녀간 곳 1곳 방문","メンバーゆかりの場所を1か所訪れる"],
+["足跡新星","Footprint Rookie","발자취 새싹","足跡ルーキー"],
+["累計去過 5 個藝人同款足跡","Visit 5 places the members have been","멤버가 다녀간 곳 누적 5곳 방문","メンバーゆかりの場所を通算5か所訪れる"],
+["足跡達人","Footprint Pro","발자취 달인","足跡の達人"],
+["累計去過 10 個藝人同款足跡","Visit 10 places the members have been","멤버가 다녀간 곳 누적 10곳 방문","メンバーゆかりの場所を通算10か所訪れる"],
+["足跡大師","Footprint Master","발자취 마스터","足跡マスター"],
+["累計去過 20 個藝人同款足跡","Visit 20 places the members have been","멤버가 다녀간 곳 누적 20곳 방문","メンバーゆかりの場所を通算20か所訪れる"],
+["足跡全員集合","Footprints: All Seven","발자취 전원 집합","足跡全員集合"],
+["七位成員各至少去過一個他的足跡","Visit at least one place each of the seven members has been","일곱 멤버 각자의 발자취를 최소 한 곳씩 방문","7人それぞれの足跡を最低1か所ずつ訪れる"]].forEach(a=>I18N.add(...a));
 window.addEventListener("load",pass);pass();
 })();
