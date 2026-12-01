@@ -1496,7 +1496,8 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)chk(
 @keyframes ppstamp{0%{transform:rotate(var(--r,-8deg)) scale(2.2);opacity:0}70%{transform:rotate(var(--r,-8deg)) scale(.92);opacity:1}100%{transform:rotate(var(--r,-8deg)) scale(1)}}
 .ppc[data-pid]{cursor:pointer;transition:background .15s,border-color .15s}
 .ppc[data-pid]:hover,.ppc[data-pid]:focus-visible{border-color:var(--accent);background:rgba(255,255,255,.7);outline:0}
-.ppc[data-pid]:hover::before{content:"點一下蓋章";position:absolute;right:8px;top:8px;font-size:10px;color:var(--accent);letter-spacing:.08em}
+.ppc .pph{display:none;position:absolute;right:8px;top:8px;font-size:10px;font-style:normal;color:var(--accent);letter-spacing:.08em;pointer-events:none}
+.ppc[data-pid]:hover .pph,.ppc[data-pid]:focus-visible .pph{display:block}
 @keyframes ppslam{0%{transform:rotate(var(--r,-8deg)) scale(3);opacity:0}55%{transform:rotate(var(--r,-8deg)) scale(.88);opacity:1}75%{transform:rotate(var(--r,-8deg)) scale(1.06)}100%{transform:rotate(var(--r,-8deg)) scale(1)}}
 @keyframes ppshk{0%,100%{transform:none}20%{transform:translate(2px,3px)}40%{transform:translate(-2px,1px)}60%{transform:translate(1px,-1px)}}
 @keyframes ppink{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.7)}}
@@ -1623,7 +1624,7 @@ function build(){
       var part=a.slice(pg*PER,pg*PER+PER);
       out.push({cls:"",html:'<div class="pphd"><h2>'+flag(c)+e(c)+(np>1?' <small style="font-size:14px;opacity:.7">'+(pg+1)+'/'+np+'</small>':'')+'</h2><div class="ppsub">'+v+' / '+a.length+' 個足跡</div>'+bar(v,a.length)+'</div><div class="ppg" style="--rows:'+MR+'">'+part.map(function(d,j){
         var k=pg*PER+j,x=FPV[d.id],ms=fpMs(d);
-        var ic=x?"":icon(d.cat);return '<div class="ppc'+(x?' on':'')+(ic?' ppi':'')+'"'+(x?' data-pid-done="'+e(d.id)+'"':' data-pid="'+e(d.id)+'" tabindex="0" role="button" aria-label="蓋章：'+e(d.title||"")+'"')+(ic?' data-ic="'+ic+'"':'')+'><i class="ppn">No.'+String(k+1).padStart(2,"0")+'</i><b>'+e(String(d.title||"").replace(/\s*[(（].*$/,""))+'</b><small>'+e(d.city||"")+'</small><div class="ppms">'+ms.map(function(m){return '<em>'+e(m)+'</em>'}).join("")+'</div>'+(x?'<span class="ppst" style="--r:'+((hash(d.id)%17)-8)+'deg"><i>VISITED</i><b>'+e(bgDs(x)||"✔")+'</b></span>':'')+'</div>'
+        var ic=x?"":icon(d.cat);return '<div class="ppc'+(x?' on':'')+(ic?' ppi':'')+'"'+(x?' data-pid-done="'+e(d.id)+'"':' data-pid="'+e(d.id)+'" tabindex="0" role="button" aria-label="蓋章：'+e(d.title||"")+'"')+(ic?' data-ic="'+ic+'"':'')+'><i class="ppn">No.'+String(k+1).padStart(2,"0")+'</i><b>'+e(String(d.title||"").replace(/\s*[(（].*$/,""))+'</b>'+(x?'':'<i class="pph">點一下蓋章</i>')+'<small>'+e(d.city||"")+'</small><div class="ppms">'+ms.map(function(m){return '<em>'+e(m)+'</em>'}).join("")+'</div>'+(x?'<span class="ppst" style="--r:'+((hash(d.id)%17)-8)+'deg"><i>VISITED</i><b>'+e(bgDs(x)||"✔")+'</b></span>':'')+'</div>'
       }).join("")+'</div>'+(full&&pg===np-1?'<div class="ppdone">★ '+e(c)+' 完成 ★</div>':'')});
     }
   });

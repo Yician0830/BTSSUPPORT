@@ -803,6 +803,19 @@ I18N.add("加入","Add","추가","追加");I18N.add("還沒加入任何歌","No 
 ["付費報名入場","Paid registration entry","유료 신청 입장","有料申込制"],
 ["應援地點地圖","Map of project locations","응원 장소 지도","応援スポットの地図"],["選擇場次","Choose a show","공연 선택","公演を選択"],["選擇類別","Choose a category","카테고리 선택","カテゴリーを選択"]
 ].forEach(a=>I18N.add(...a));
+[
+["選區域","Pick an area","구역 선택","エリアを選ぶ"],
+["再依站點區域縮小範圍，例如世運站周邊、巨蛋站周邊。選「全部區域」時，卡片會依區域分段顯示。","Narrow it down by station area, such as around the Kaohsiung Arena or Dome stations. With “All areas” selected, cards are grouped by area.","역 주변 구역으로 범위를 좁혀요. 예: 세운역 주변, 돔역 주변. ‘전체 구역’을 고르면 카드가 구역별로 나뉘어 보여요.","駅周辺のエリアでさらに絞り込めます。「すべてのエリア」を選ぶと、カードがエリアごとに分かれて表示されます。"],
+["清除全部","Clear all","모두 지우기","すべてクリア"],
+["點一下蓋章","Tap to stamp","눌러서 도장 찍기","タップでスタンプ"],
+["布拉干","Bulacan","불라칸","ブラカン"],
+["接駁專車","Shuttle bus","셔틀버스","シャトルバス"],
+["接駁車","Shuttle bus","셔틀버스","シャトルバス"],
+["餐車","Food truck","푸드트럭","フードトラック"],
+["城市應援","City-wide projects","도시 응원","シティ応援"],
+["應援布條","Fan banner","응원 현수막","応援バナー"],
+["布條","Banner","현수막","バナー"]
+].forEach(a=>I18N.add(...a));
 /* 補翻：足跡護照、成員足跡進度 */
 [["📖 足跡護照","📖 Footprint Passport","📖 발자취 여권","📖 足あとパスポート"],["足跡護照","Footprint Passport","발자취 여권","足あとパスポート"],
 ["已蓋章的足跡","Stamped footprints","도장 찍은 발자취","スタンプ済みの足あと"],["足跡進度","Footprint progress","발자취 진행도","足あとの進捗"],
@@ -865,6 +878,9 @@ add(/^(.+)，生日還有 (\d+) 天$/,(i,m,n)=>E(i,m+", "+n+" days to the birthd
 ["今天還沒投票，來投給你想聽的歌","You haven't voted today. Come vote for the song you want to hear.","오늘 아직 투표를 안 했어요. 듣고 싶은 곡에 투표해 주세요.","今日はまだ投票してないよ。聴きたい曲に投票しよう。"]
 ].forEach(a=>I18N.add(...a));
 {const E=(i,en,ko,ja)=>i===3?ja:i===2?ko:en,add=(re,f)=>{P.push([re,(...a)=>[f(1,...a),f(2,...a)]]);PJ.push([re,(...a)=>f(3,...a)])},pl=(n,a,b)=>n==="1"?a:b;
+add(/^目前篩選：(.+)$/,(i,v)=>E(i,"Filters: "+v,"현재 필터: "+v,"現在の絞り込み："+v));
+add(/^顯示更多（還有 (\d+) 個）$/,(i,n)=>E(i,"Show more ("+n+" more)","더 보기 ("+n+"개 더 있음)","もっと見る（あと"+n+"件）"));
+add(/^蓋章：(.+)$/,(i,v)=>E(i,"Stamp: "+v,"도장 찍기: "+v,"スタンプ："+v));
 add(/^離我的生日還有 (\d+) 天$/,(i,n)=>E(i,n+pl(n," day"," days")+" until my birthday","제 생일까지 "+n+"일","僕の誕生日まであと"+n+"日"));
 add(/^離我的生日還有 (\d+) 天，去生日應援看看$/,(i,n)=>E(i,n+pl(n," day"," days")+" until my birthday. Check out the birthday projects!","제 생일까지 "+n+"일. 생일 응원도 확인해 보세요!","僕の誕生日まであと"+n+"日。誕生日応援も見てみてね！"));
 add(/^你已經連續抽籤 (\d+) 天了，明天也要來$/,(i,n)=>E(i,"You've drawn "+n+" days in a row. Come back tomorrow!",n+"일 연속으로 뽑았어요. 내일도 오세요!",n+"日連続でおみくじを引いたよ。明日も来てね！"));
