@@ -499,12 +499,12 @@
   }
   /* 跨年夜（12/31）：窗外夜晚不論完成度都放煙火、放得比較密，點時鐘改成跨年倒數。預覽：網址加 ?preview=nye（倒數照現在的時間算到午夜） */
   function isNye() {
-    var d = new Date();
+    var d = TP();
     return PV === "nye" || (d.getMonth() === 11 && d.getDate() === 31) || nyeAfter();
   }
   /* 跨過午夜之後的 10 分鐘（1/1 00:00–00:09）：還算跨年夜，煙火、零食桌都還在；00:00 小儀式也是在這段時間放 */
   function nyeAfter() {
-    var d = new Date();
+    var d = TP();
     return d.getMonth() === 0 && d.getDate() === 1 && d.getHours() === 0 && d.getMinutes() < 10;
   }
   /* 節日代號（給「節日第一次開啟」用）：萬聖節 hw、聖誕 xmas、新年 ny、情人節 vd、中秋 mid、跨年夜 nye；不是這些節日就回傳空字串 */
@@ -515,14 +515,14 @@
   }
   /* 這個節日今年有沒有打過招呼了（localStorage: room-fest，{節日代號: 年份}） */
   function festSeen(k) {
-    try { var f = JSON.parse(localStorage.getItem("room-fest") || "{}") || {}; return f[k] === new Date().getFullYear(); } catch (e) { return false; }
+    try { var f = JSON.parse(localStorage.getItem("room-fest") || "{}") || {}; return f[k] === TP().getFullYear(); } catch (e) { return false; }
   }
   function festMark(k) {
-    try { var f = JSON.parse(localStorage.getItem("room-fest") || "{}") || {}; f[k] = new Date().getFullYear(); localStorage.setItem("room-fest", JSON.stringify(f)); } catch (e) {}
+    try { var f = JSON.parse(localStorage.getItem("room-fest") || "{}") || {}; f[k] = TP().getFullYear(); localStorage.setItem("room-fest", JSON.stringify(f)); } catch (e) {}
   }
   function nyeSay() {
     if (nyeAfter()) { var LA = lang(); return LA === "en" ? "Happy New Year! A brand-new year has begun." : LA === "ko" ? "새해 복 많이 받으세요! 새로운 한 해가 시작됐어요." : LA === "ja" ? "あけましておめでとう！新しい年が始まったよ。" : "新年快樂！新的一年開始了。"; }
-    var d = new Date(), L = lang(), tot = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 60000)), h = Math.floor(tot / 60), m = tot % 60;
+    var d = TP(), L = lang(), tot = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 60000)), h = Math.floor(tot / 60), m = tot % 60;
     if (L === "en") return h > 0 ? "New Year countdown: " + h + "h " + m + "m to go." : "New Year countdown: only " + m + " min left!";
     if (L === "ko") return h > 0 ? "새해까지 " + h + "시간 " + m + "분 남았어요." : "새해까지 " + m + "분 남았어요!";
     if (L === "ja") return h > 0 ? "新年まであと" + h + "時間" + m + "分。" : "新年まであと" + m + "分！";
@@ -758,7 +758,7 @@
   /* ===== 6/13 出道紀念日：整個小窩一起慶祝（彩旗、彩紙、蛋糕點蠟燭、小人戴派對帽） =====
      預覽：網址加 ?preview=613 就當作今天是 6/13（不會存任何東西） */
   function isAnniv() {
-    var d = new Date();
+    var d = TP();
     if (d.getMonth() === 5 && d.getDate() === 13) return true;
     return PV === "613";
   }
@@ -770,7 +770,7 @@
     if (isAnniv()) return 0;
     if (PV === "613w") return 1;
     if (PV === "613a") return 2;
-    var d = new Date(), df = 13 - d.getDate();
+    var d = TP(), df = 13 - d.getDate();
     if (d.getMonth() !== 5) return 0;
     if (df >= 1 && df <= ANNIV_LEAD) return 1;
     if (df < 0 && -df <= ANNIV_TAIL) return 2;
@@ -791,7 +791,7 @@
     if (PV.indexOf("bdw-") === 0 && WN.indexOf(PV.slice(4)) >= 0) return PV.slice(4);
     try {
       if (typeof MEMBERS === "undefined") return "";
-      var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), i, m, tg, df;
+      var now = TP(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), i, m, tg, df;
       for (i = 0; i < MEMBERS.length; i++) {
         m = MEMBERS[i];
         if (WN.indexOf(m[0]) < 0) continue;
@@ -840,7 +840,7 @@
     if (PV.indexOf("bda-") === 0 && WN.indexOf(PV.slice(4)) >= 0) return PV.slice(4);
     try {
       if (typeof MEMBERS === "undefined") return "";
-      var y = new Date(), i, m;
+      var y = TP(), i, m;
       y.setDate(y.getDate() - 1);
       for (i = 0; i < MEMBERS.length; i++) {
         m = MEMBERS[i];
@@ -853,7 +853,7 @@
      只在「今天已經抽過」（localStorage ftn-st.last 是今天）時才回傳，沒抽就回傳空字串，不會劇透今天的籤 */
   function drawnMem() {
     try {
-      var d = new Date(), td = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      var d = TP(), td = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
       var st = JSON.parse(localStorage.getItem("ftn-st") || "{}") || {};
       if (st.last !== td) return "";
       if (typeof ftKey !== "function" || typeof fth !== "function" || typeof MEMBERS === "undefined") return "";
@@ -865,7 +865,7 @@
   /* 今天是否已經抽過幸運籤（localStorage ftn-st.last 是今天） */
   function drewToday() {
     try {
-      var d = new Date(), td = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      var d = TP(), td = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
       var st = JSON.parse(localStorage.getItem("ftn-st") || "{}") || {};
       return st.last === td;
     } catch (e) { return false; }
@@ -875,7 +875,7 @@
   /* 中秋節：農曆八月十四、十五（瀏覽器內建的農曆算出來，每年國曆日期不同，不用手改）。閏八月的 "8bis" 不算。預覽：?preview=mid */
   var lunFmt = null, lunKey = 0, lunVal = false;
   function isMidAutumn() {
-    var d = new Date(), key = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    var d = TP(), key = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
     if (key === lunKey) return lunVal;
     lunKey = key; lunVal = false;
     try {
@@ -888,7 +888,7 @@
   }
   function seasonKind() {
     if (isAnniv() || bdName() || bdWeekName()) return "";
-    var d = new Date(), m = d.getMonth() + 1, dy = d.getDate();
+    var d = TP(), m = d.getMonth() + 1, dy = d.getDate();
     if (PV === "hw" || (m === 10 && dy >= 29 && dy <= 31)) return "hw";
     if (PV === "xmas" || (m === 12 && (dy === 24 || dy === 25))) return "xmas";
     if (PV === "ny" || (m === 2 && dy >= 4 && dy <= 10)) return "ny";
@@ -898,6 +898,11 @@
   }
   /* 巡演日（讀 data.js 的 CITIES：showDays＝演唱會日，格式 "11/19"，y＝年份）：演唱會當天回傳 "today"，前一天回傳 "eve"，其他回傳 ""。
      預覽：網址加 ?preview=tour（當天）或 ?preview=eve（前一天），不存任何東西 */
+  /* 日期類判斷（節日、生日、6/13、跨年、今日幸運籤）統一用台北時間，跟地圖頁一致；時鐘、整點報時、晝夜、日出日落仍用裝置時間 */
+  function TP() { try { return typeof tpe === "function" ? tpe() : new Date(); } catch (e) { return new Date(); } }
+  /* 場館當地時間：CITIES 的 tz 是 UTC 位移（小時），沒填就當 +8 */
+  function cityNow(C) { var t = new Date(), o = C && typeof C.tz === "number" ? C.tz : 8; return new Date(t.getTime() + t.getTimezoneOffset() * 60000 + o * 3600000); }
+  function tourNow() { var i = tourInfo(); return i && i.c ? cityNow(i.c) : new Date(); }
   var TOURPAL = ["#8e6bd8", "#ffffff", "#b794ff"];
   var tkCache = null;
   function tourInfo() {
@@ -907,13 +912,14 @@
     }
     try {
       if (typeof CITIES === "undefined") return null;
-      var n = new Date(), nx = new Date(n.getTime() + 86400000), ks = Object.keys(CITIES), i, C, r = null;
+      var n, nx, ks = Object.keys(CITIES), i, C, r = null;
       var md = function (d) { return (d.getMonth() + 1) + "/" + d.getDate(); };
       for (i = 0; i < ks.length; i++) {
         C = CITIES[ks[i]];
         if (!C || !C.showDays) continue;
-        if (C.y === n.getFullYear() && C.showDays.indexOf(md(n)) >= 0) return { k: "today", zh: C.name, en: C.en };
-        if (C.y === nx.getFullYear() && C.showDays.indexOf(md(nx)) >= 0 && !r) r = { k: "eve", zh: C.name, en: C.en };
+        n = cityNow(C); nx = new Date(n.getTime() + 86400000);
+        if (C.y === n.getFullYear() && C.showDays.indexOf(md(n)) >= 0) return { k: "today", zh: C.name, en: C.en, c: C };
+        if (C.y === nx.getFullYear() && C.showDays.indexOf(md(nx)) >= 0 && !r) r = { k: "eve", zh: C.name, en: C.en, c: C };
       }
       return r;
     } catch (e) { return null; }
@@ -923,21 +929,21 @@
   function tourLeaving() {
     if (PV === "tourgo") return true;
     if (tourKind() !== "today") return false;
-    var n = new Date();
+    var n = tourNow();
     return n.getHours() === 18 && n.getMinutes() === 59;
   }
   /* 演唱會當天 19:00～22:00：小人出發去看演唱會，房間裡不出現，22:00 後再回來。預覽：?preview=tourout */
   function tourAway() {
     if (PV === "tourout") return true;
     if (tourKind() !== "today") return false;
-    var h = new Date().getHours();
+    var h = tourNow().getHours();
     return h >= 19 && h < 22;
   }
   /* 演唱會當天 22:00 之後：小人看完演唱會回來了，下方文字改講「演唱會結束，小人回來了」。預覽：?preview=tourback */
   function tourBack() {
     if (PV === "tourback") return true;
     if (tourKind() !== "today") return false;
-    return new Date().getHours() >= 22;
+    return tourNow().getHours() >= 22;
   }
   function tourTitle() {
     var i = tourInfo(), L = lang();
@@ -1645,7 +1651,7 @@
   function bdToday(n) {
     try {
       if (typeof MEMBERS === "undefined") return false;
-      var d = new Date();
+      var d = TP();
       for (var i = 0; i < MEMBERS.length; i++) {
         var m = MEMBERS[i];
         if (m[0] === n) return Number(m[1]) === d.getMonth() + 1 && Number(m[2]) === d.getDate();
