@@ -34,6 +34,8 @@ const CITIES={kh:{y:2026,tz:8,al:["kh","高雄"],name:"高雄",en:"Kaohsiung",da
 /* 城市設定的試算表分頁（選用）：在試算表新增「城市」分頁（欄位見 cities-template.csv），「發布到網路」選該分頁、格式選 CSV，把網址貼在下面。
    留空就只用上面內建的城市。代號和內建城市相同＝只覆蓋有填的欄位；代號新的＝新增城市。表壞掉或讀不到時，仍然使用上面內建的。 */
 const CITIES_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSjVtYJC4wOaFq3Fnh9b-dnGKtDJ8TlI3sZBwoql28SgEOWXcadOnncTeyveZBlsgM4H50gjvRDaFPw/pub?gid=232785596&single=true&output=csv";
+/* 公告橫幅的試算表分頁（選用）：新增「公告」分頁（欄位見 announcements-template.csv），發布成 CSV 後把網址貼在下面。留空就不啟用。 */
+const ANN_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSA6rfBSfMh__qX2Ox4F5EgZsbLODscmo-9jCiczF_S5r0eBsmjSyKuezQyhJ0UU_rRPfgMCVCuCUOe/pub?gid=1100014694&single=true&output=csv";
 
 /* ===== 怎麼新增或修改應援（只需要改這個檔案） =====
 1. 複製下面任一筆 {...}，貼在最後一筆後面（筆與筆之間要有逗號），再改裡面的文字。

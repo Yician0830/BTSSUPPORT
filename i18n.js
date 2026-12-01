@@ -808,6 +808,8 @@ I18N.add("加入","Add","추가","追加");I18N.add("還沒加入任何歌","No 
 ["再依站點區域縮小範圍，例如世運站周邊、巨蛋站周邊。選「全部區域」時，卡片會依區域分段顯示。","Narrow it down by station area, such as around the Kaohsiung Arena or Dome stations. With “All areas” selected, cards are grouped by area.","역 주변 구역으로 범위를 좁혀요. 예: 세운역 주변, 돔역 주변. ‘전체 구역’을 고르면 카드가 구역별로 나뉘어 보여요.","駅周辺のエリアでさらに絞り込めます。「すべてのエリア」を選ぶと、カードがエリアごとに分かれて表示されます。"],
 ["清除全部","Clear all","모두 지우기","すべてクリア"],
 ["點一下蓋章","Tap to stamp","눌러서 도장 찍기","タップでスタンプ"],
+["關閉公告","Dismiss announcement","공지 닫기","お知らせを閉じる"],
+["查看詳情","View details","자세히 보기","詳細を見る"],
 ["定位不準？手動確認我在現場","Location off? Confirm manually that I'm here","위치가 안 맞나요? 현장에 있다고 직접 확인","位置がずれる？現地にいることを手動で確認"],
 ["布拉干","Bulacan","불라칸","ブラカン"],
 ["接駁專車","Shuttle bus","셔틀버스","シャトルバス"],

@@ -1325,6 +1325,77 @@ let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if
 })();
 </script>
 <script>
+/* ===== 公告橫幅：試算表的「公告」分頁（網址設在 data.js 的 ANN_CSV_URL，留空就不啟用）=====
+   欄位：內容、城市（選填）、開始、結束（選填，台北時間，寫 2026-12-03 18:00 或 12/3 18:00）、等級（寫「重要」會固定在頂端）、連結（選填）、英文、韓文、日文（選填）。
+   進站時、每 5 分鐘、切回分頁時各更新一次；離線時用上次存的內容。使用者按 ✕ 只會關掉那一則，內容改過會再出現。 */
+(function(){
+  try{
+    if(typeof ANN_CSV_URL!=="string"||!ANN_CSV_URL)return;
+    const H={"內容":"t","城市":"c","開始":"s","結束":"e","等級":"l","連結":"u","英文":"en","韓文":"ko","日文":"ja"};
+    const csv=t=>{const r=[];let row=[],f="",q=false;t=t.replace(/^﻿/,"");for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x.trim()!==""))r.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x.trim()!==""))r.push(row);return r};
+    const now=()=>{try{return typeof tpe==="function"?tpe():new Date()}catch(e){return new Date()}};
+    function pt(s,isEnd,ref){
+      s=String(s||"").trim();if(!s)return null;
+      let m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?$/),y,mo,d,h,mi;
+      if(m){y=+m[1];mo=+m[2];d=+m[3];h=m[4];mi=m[5]}
+      else{m=s.match(/^(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?$/);if(!m)return null;y=ref.getFullYear();mo=+m[1];d=+m[2];h=m[3];mi=m[4]}
+      return h===void 0?new Date(y,mo-1,d,isEnd?23:0,isEnd?59:0,isEnd?59:0):new Date(y,mo-1,d,+h,+mi,0);
+    }
+    function parse(txt){
+      const rows=csv(txt);if(rows.length<2)return[];
+      const hd=rows[0].map(x=>H[x.trim()]||"");if(hd.indexOf("t")<0)return[];
+      return rows.slice(1).map(r=>{const o={};hd.forEach((h,i)=>{if(h)o[h]=String(r[i]==null?"":r[i]).trim()});return o}).filter(o=>o.t);
+    }
+    function pick(list,ref){
+      return list.filter(o=>{const a=pt(o.s,false,ref),b=pt(o.e,true,ref);return(!a||ref>=a)&&(!b||ref<=b)})
+        .sort((x,y)=>(y.l==="重要")-(x.l==="重要"));
+    }
+    const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+    const cityName=c=>{try{const k=String(c||"").toLowerCase();if(!k)return"";const x=Object.keys(CITIES).find(z=>(CITIES[z].al||[z]).some(a=>a.toLowerCase()===k)||CITIES[z].name===c);return x?CITIES[x].name:c}catch(e){return c}};
+    let LIST=[],box=null;
+    const dis=()=>{try{return JSON.parse(localStorage.getItem("ann-x")||"{}")||{}}catch(e){return{}}};
+    function render(){
+      if(!box)return;
+      const x=dis(),show=pick(LIST,now()).filter(o=>!x[hash(o.t+"|"+o.s)]);
+      box.textContent="";
+      show.forEach(o=>{
+        const k=hash(o.t+"|"+o.s),el=document.createElement("div");
+        el.className="annb"+(o.l==="重要"?" imp":"");el.setAttribute("role",o.l==="重要"?"alert":"status");
+        if(o.c){const b=document.createElement("b");b.textContent=cityName(o.c);el.appendChild(b)}
+        const sp=document.createElement("span");sp.textContent=o.t;el.appendChild(sp);
+        if(/^https?:\/\//i.test(o.u||"")){const a=document.createElement("a");a.href=o.u;a.target="_blank";a.rel="noopener";a.textContent="查看詳情";el.appendChild(a)}
+        const bt=document.createElement("button");bt.type="button";bt.className="annx";bt.setAttribute("aria-label","關閉公告");bt.textContent="✕";
+        bt.onclick=()=>{const d=dis();d[k]=1;const ks=Object.keys(d);if(ks.length>60)delete d[ks[0]];try{localStorage.setItem("ann-x",JSON.stringify(d))}catch(e){}render()};
+        el.appendChild(bt);box.appendChild(el);
+        try{if(typeof I18N!=="undefined"&&(o.en||o.ko||o.ja))I18N.add(o.t,o.en,o.ko,o.ja)}catch(e){}
+      });
+      try{typeof I18N!=="undefined"&&I18N.refresh&&I18N.refresh()}catch(e){}
+    }
+    async function load(){
+      try{
+        const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
+        const r=await fetch(ANN_CSV_URL+(ANN_CSV_URL.includes("?")?"&":"?")+"t="+Date.now(),{signal:ac.signal});clearTimeout(tm);
+        if(!r.ok)throw 0;const txt=await r.text();LIST=parse(txt);
+        try{localStorage.setItem("ann-cache",txt)}catch(e){}
+        render();
+      }catch(e){}
+    }
+    function start(){
+      box=document.createElement("div");box.id="annbox";document.body.insertBefore(box,document.body.firstChild);
+      const st=document.createElement("style");
+      st.textContent="#annbox{position:relative;z-index:65}.annb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 44px 8px 14px;font-size:14px;font-weight:700;line-height:1.5;background:var(--card,#fff);color:var(--ink,#222);border-bottom:2px solid var(--line,#e999a3);position:relative}.annb.imp{background:#c7122a;color:#fff;border-bottom-color:#6e0614;position:sticky;top:0}.annb b{font-weight:900;padding:0 8px;border:2px solid currentColor}.annb a{color:inherit;text-decoration:underline}.annb .annx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;cursor:pointer}.annb .annx:focus-visible{outline:3px solid var(--focus,#fff);outline-offset:-3px}";
+      document.head.appendChild(st);
+      try{const c=localStorage.getItem("ann-cache");if(c)LIST=parse(c)}catch(e){}
+      render();load();
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+      setInterval(()=>{if(!document.hidden)load()},5*60*1000);
+      setInterval(render,60*1000);
+    }
+    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+  }catch(e){console.warn("[ann]",e)}
+})();
+</script>
+<script>
 /* data.js 讀不到或有語法錯誤時的保護：不讓整頁空白，改用上次存下來的資料並顯示提示 */
 (function(){
 if(typeof DATA==="undefined"){window.DATA=[];window.__dataFail=true}
@@ -1379,7 +1450,7 @@ d.added=Number(g("added"))||1000+i;return d}
 function parse(t){const R=csv(t);if(R.length<2)return[];const hd=R[0].map(x=>H[x.trim()]||"");
 const seen=new Set();return R.slice(1).map((r,i)=>{const o={};hd.forEach((k,j)=>{if(k)o[k]=r[j]});return item(o,i)}).filter(d=>{if(!d||seen.has(d.id))return false;seen.add(d.id);return true})}
 function apply(rows){DATA.length=0;rows.forEach(d=>DATA.push(d));
-const u=rows.map(d=>d.upd).filter(Boolean).sort().pop();if(u)UPDATED=u}
+const u=rows.map(d=>d.upd).filter(Boolean).map(x=>String(x).trim().split("-").map((p,k)=>k?p.padStart(2,"0"):p).join("-")).sort().pop();if(u)UPDATED=u}
 function boot(){/* 主程式改成獨立的 app.js（defer，會在頁面解析完、DOMContentLoaded 之前執行），這裡只負責執行時出錯時的提示 */
 addEventListener("error",e=>{if(!window.__appReady&&/app\.js/.test(e.filename||"")){document.documentElement.classList.remove("pre-inner");if(!document.getElementById("appfail"))document.body.insertAdjacentHTML("afterbegin","<p id='appfail' style='padding:16px;font-weight:700'>頁面載入失敗，請重新整理再試一次。</p>")}})}
 function refresh(){if(!window.__appReady)return;try{head();if(sec!=="songs"&&sec!=="foot"){
