@@ -363,6 +363,14 @@ I18N.add("新加坡場見證者","Singapore Show Witness","싱가포르 공연 �
 I18N.add("★ 新加坡場限定卡 ★","★ Singapore Show Limited Card ★","★ 싱가포르 공연 한정 카드 ★","★ シンガポール公演 限定カード ★");
 I18N.add("曼谷","Bangkok","방콕","バンコク");
 I18N.add("雅加達","Jakarta","자카르타","ジャカルタ");
+I18N.add("吉隆坡","Kuala Lumpur","쿠알라룸푸르","クアラルンプール");
+I18N.add("馬來西亞","Malaysia","말레이시아","マレーシア");
+I18N.add("吉隆坡場限定卡","Kuala Lumpur limited cards","쿠알라룸푸르 한정 카드","クアラルンプール 限定カード");
+I18N.add("吉隆坡場限定卡集滿了！","Kuala Lumpur limited cards complete!","쿠알라룸푸르 한정 카드를 모두 모았어요!","クアラルンプールの限定カードがそろいました！");
+I18N.add("吉隆坡場見證者","Kuala Lumpur Show Witness","쿠알라룸푸르 공연 증인","クアラルンプール公演の見届け人");
+I18N.add("★ 吉隆坡場限定卡 ★","★ Kuala Lumpur Show Limited Card ★","★ 쿠알라룸푸르 공연 한정 카드 ★","★ クアラルンプール公演 限定カード ★");
+I18N.add("TM 國家體育場（TM Stadium Nasional，Bukit Jalil）","TM Stadium Nasional · Bukit Jalil, Kuala Lumpur","TM 국립 경기장 · 쿠알라룸푸르 부킷잘릴","TMナショナル・スタジアム・クアラルンプール ブキッ・ジャリル");
+I18N.add("2026/12/12、12/13 19:30（馬來西亞與台灣同時區）","2026/12/12, 12/13 19:30 (Malaysia time = Taiwan time)","2026/12/12, 12/13 19:30 (말레이시아·대만 같은 시간대)","2026/12/12、12/13 19:30（マレーシアと台湾は同じ時間帯）");
 I18N.add("曼谷場限定卡","Bangkok limited cards","방콕 한정 카드","バンコク 限定カード");
 I18N.add("曼谷場限定卡集滿了！","Bangkok limited cards complete!","방콕 한정 카드를 모두 모았어요!","バンコクの限定カードがそろいました！");
 I18N.add("曼谷場見證者","Bangkok Show Witness","방콕 공연 증인","バンコク公演の見届け人");
@@ -728,16 +736,16 @@ const X={
 "把 BTS 的出道周年應援全部打卡":["Check in every BTS debut anniversary project","BTS 데뷔 기념일 응원을 모두 체크인","BTSデビュー記念日の応援を全部チェックイン"]
 };
 Object.keys(X).forEach(k=>{D[k]=[X[k][0],X[k][1]];JA[k]=X[k][2]});
-const CN={"高雄":["Kaohsiung","가오슝","高雄"],"香港":["Hong Kong","홍콩","香港"],"新加坡":["Singapore","싱가포르","シンガポール"],"雅加達":["Jakarta","자카르타","ジャカルタ"],"曼谷":["Bangkok","방콕","バンコク"]};
+const CN={"高雄":["Kaohsiung","가오슝","高雄"],"香港":["Hong Kong","홍콩","香港"],"新加坡":["Singapore","싱가포르","シンガポール"],"雅加達":["Jakarta","자카르타","ジャカルタ"],"曼谷":["Bangkok","방콕","バンコク"],"吉隆坡":["Kuala Lumpur","쿠알라룸푸르","クアラルンプール"]};
 const nm=(x,k)=>CN[x]?CN[x][k]:(k<2?(D[x]?D[x][k]:x):(JA[x]||x));
 const TYS="應援企劃|燈箱/看板|LED電視牆|公車站牌|應援咖啡廳|LED廣告車|咖啡廳|快閃店|展覽";
 const BD=[
 [new RegExp("^("+TYS+")達人$"),x=>[nm(x,0)+" Pro",nm(x,1)+" 달인",nm(x,2)+"の達人"]],
-[/^(高雄|曼谷|新加坡|雅加達|香港)集滿$/,x=>[nm(x,0)+" complete",nm(x,1)+" 완성",nm(x,2)+"コンプリート"]],
+[/^(高雄|曼谷|吉隆坡|新加坡|雅加達|香港)集滿$/,x=>[nm(x,0)+" complete",nm(x,1)+" 완성",nm(x,2)+"コンプリート"]],
 [/^今天播放：(.+) 生日特別歌曲$/,x=>["Today's music: "+x+"'s birthday special","오늘의 음악: "+x+" 생일 특별곡","今日の曲："+x+"の誕生日スペシャル"]],
 [/^(.+) 生日集滿$/,x=>[x+" birthday complete",x+" 생일 완성",x+" 誕生日コンプリート"]],
 [/^累計打卡 (\d+) 個$/,n=>["Check in "+n+" in total","총 "+n+"개 체크인","累計"+n+"か所チェックイン"]],
-[/^把(高雄|曼谷|新加坡|雅加達|香港)的應援全部打卡$/,x=>["Check in every project in "+nm(x,0),nm(x,1)+"의 응원을 모두 체크인",nm(x,2)+"の応援を全部チェックイン"]],
+[/^把(高雄|曼谷|吉隆坡|新加坡|雅加達|香港)的應援全部打卡$/,x=>["Check in every project in "+nm(x,0),nm(x,1)+"의 응원을 모두 체크인",nm(x,2)+"の応援を全部チェックイン"]],
 [/^把 (.+) 的生日應援全部打卡$/,x=>["Check in every "+x+" birthday project",x+" 생일 응원을 모두 체크인",x+"の誕生日応援を全部チェックイン"]],
 [/^「(.+)」類型打卡 (\d+) 個$/,(x,n)=>["Check in "+n+" × "+nm(x,0),"「"+nm(x,1)+"」 "+n+"개 체크인","「"+nm(x,2)+"」を"+n+"か所チェックイン"]],
 [/^已獲得 (\d+) \/ (\d+) 個$/,(a,b)=>["Earned "+a+" / "+b,a+" / "+b+"개 획득","獲得 "+a+" / "+b+" 個"]],
@@ -749,8 +757,8 @@ const BD=[
 [/^(\d+) 場$/,n=>[n+(n==="1"?" show":" shows"),n+"회",n+"公演"]],
 [/^連續抽籤 (\d+) 天$/,n=>["Draw streak: "+n+" days","연속 뽑기 "+n+"일","連続で引く："+n+"日"]],
 [/^連續抽籤 (\d+) 天且集滿成員圖鑑$/,n=>["Draw streak: "+n+" days and a complete member collection","연속 뽑기 "+n+"일 + 멤버 도감 완성","連続で引く："+n+"日＋メンバー図鑑コンプリート"]],
-[/^集滿(高雄|曼谷|新加坡|雅加達|香港)場限定卡$/,x=>["Complete the "+nm(x,0)+" limited cards","완성: "+nm(x,1)+" 한정 카드",nm(x,2)+"の限定カードをコンプリート"]],
-[/^(高雄|曼谷|新加坡|雅加達|香港)場見證者$/,x=>["Show Witness: "+nm(x,0),nm(x,1)+" 공연 증인",nm(x,2)+"公演の見届け人"]],
+[/^集滿(高雄|曼谷|吉隆坡|新加坡|雅加達|香港)場限定卡$/,x=>["Complete the "+nm(x,0)+" limited cards","완성: "+nm(x,1)+" 한정 카드",nm(x,2)+"の限定カードをコンプリート"]],
+[/^(高雄|曼谷|吉隆坡|新加坡|雅加達|香港)場見證者$/,x=>["Show Witness: "+nm(x,0),nm(x,1)+" 공연 증인",nm(x,2)+"公演の見届け人"]],
 [/^(.+) 總排行$/,x=>[x+" Overall",x+" 종합 순위",x+" 総合ランキング"]],
 [/^獲得 (\d+) 個新徽章$/,n=>[n+" new badges earned","새 배지 "+n+"개 획득","新しいバッジを"+n+"個獲得"]]
 ];
