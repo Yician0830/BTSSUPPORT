@@ -32,7 +32,7 @@ const D={
 "倒數時間最近":["Soonest first","임박순"],"最新發布":["Newest","최신순"],"日期由近到遠":["By date","날짜순"],"名稱":["Name","이름"],
 "套用":["Apply","적용"],"清除條件":["Reset","초기화"],"清除篩選":["Clear filters","필터 해제"],
 "全部":["All","전체"],"全部日期":["All dates","전체 날짜"],"進行中":["Ongoing","진행 중"],"即將開始":["Upcoming","시작 예정"],"已結束":["Ended","종료"],"待補充":["TBA","미정"],
-"應援企劃":["Fan project","응원 기획"],"LED廣告車":["LED ad truck","LED 광고 차량"],"公車站牌":["Bus stop ad","버스 정류장"],"LED電視牆":["LED video wall","LED 전광판"],"應援咖啡廳":["Fan café","응원 카페"],"咖啡廳":["Café","카페"],"快閃店":["Pop-up store","팝업 스토어"],"展覽":["Exhibition","전시"],
+"應援企劃":["Fan project","응원 기획"],"LED廣告車":["LED ad truck","LED 광고 차량"],"公車站牌":["Bus stop ad","버스 정류장"],"街旗應援":["Street banner","거리 현수막"],"LED電視牆":["LED video wall","LED 전광판"],"應援咖啡廳":["Fan café","응원 카페"],"咖啡廳":["Café","카페"],"快閃店":["Pop-up store","팝업 스토어"],"展覽":["Exhibition","전시"],
 "免費":["Free","무료"],"無領取條件":["No conditions","수령 조건 없음"],"需填表單":["Form required","폼 작성 필요"],"需出示門票":["Ticket required","티켓 제시 필요"],"需部分粉絲證明":["Fan proof required","팬 인증 필요"],"可另外寄送":["Shipping available","배송 가능"],"可代領":["Proxy pickup OK","대리 수령 가능"],"尚待補充":["Info pending","정보 보완 예정"],"有實體圖":["Photo available","실물 사진 있음"],"須配合店家低銷":["Minimum spend applies","매장 최소 주문 필요"],
 "地點":["Place","장소"],"時間":["Time","시간"],"備註":["Notes","비고"],
 "💣 我打卡了":["💣 I checked in","💣 체크인"],"🎂 我打卡了":["🎂 I checked in","🎂 체크인"],"✔ 已打卡":["✔ Checked in","✔ 체크인 완료"],"📍 地圖":["📍 Map","📍 지도"],"🖼 存成圖片":["🖼 Save as image","🖼 이미지로 저장"],
